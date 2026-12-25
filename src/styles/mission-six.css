@@ -1,0 +1,42 @@
+/* Mission 06 — จดหมายถึงเธอ */
+.m6-drop { padding: 60px 0 20px; display: flex; flex-direction: column; align-items: center; animation: m6Drop 1.5s cubic-bezier(.2, .8, .3, 1) both; }
+.m6-tip { display: flex; align-items: center; gap: 5px; margin: 26px 0 14px; color: #85756a; font-size: 15px; }
+
+.m6-envelope { position: relative; width: min(360px, 82vw); aspect-ratio: 3 / 2; padding: 0; border: 0; background: none; cursor: pointer; }
+.m6-envelope span { position: absolute; }
+.m6-back { inset: 0; border-radius: 8px; background: #cf9f98; box-shadow: 0 16px 35px #59473733; }
+.m6-sheet { left: 6%; right: 6%; top: 7%; bottom: 8%; background: #fffdf6; border-radius: 4px; transition: transform .8s .4s ease; }
+.m6-front { inset: 0; border-radius: 8px; background: #ecc9c1; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
+.m6-flap { inset: 0 0 38% 0; background: #dfb1a9; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .45s ease; }
+.m6-seal { left: 50%; top: 52%; width: 54px; height: 54px; margin: -8px 0 0 -27px; display: grid; place-items: center; border-radius: 50%; background: #a8625d; color: #fff3ea; font-size: 23px; transition: opacity .2s; }
+.m6-to { left: 0; right: 0; bottom: 8%; color: #6f463f; font: italic 17px 'Playfair Display', serif; }
+.m6-envelope.is-open .m6-flap { transform: scaleY(0); }
+.m6-envelope.is-open .m6-seal { opacity: 0; }
+.m6-envelope.is-open .m6-sheet { transform: translateY(-42%); }
+
+.m6-paper {
+  position: relative; width: min(100%, 580px); height: min(56vh, 480px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 44px clamp(24px, 7vw, 58px) 0; background: #fffdf6; border: 1px solid #e4d9ca; border-radius: 4px;
+  box-shadow: 0 14px 36px #5947371c; animation: fadeUp .6s ease both; -webkit-overflow-scrolling: touch;
+}
+.m6-paper:focus-visible { outline: 2px solid #c9a49a; outline-offset: 3px; }
+.m6-line { min-height: 84px; margin: 0; color: #57483f; font-size: 18px; line-height: 1.9; opacity: .06; transform: translateY(14px); transition: opacity 1s ease, transform 1s ease; }
+.m6-line.is-visible { opacity: 1; transform: none; }
+.m6-greeting { color: #a0716a; font-size: 22px; }
+.m6-sign { padding-top: 14px; text-align: right; }
+.m6-next { padding: 50px 0 130px; text-align: center; visibility: hidden; }
+.m6-next.is-visible { visibility: visible; }
+
+.m6-ending { position: relative; overflow: hidden; }
+.m6-couple { width: min(270px, 66vw); margin-bottom: 14px; }
+.mission-one-end .m6-save { margin-top: 24px; }
+.m6-hearts { position: absolute; inset: 0; pointer-events: none; }
+.m6-hearts i { position: absolute; bottom: -40px; color: #d9a0a0; font-style: normal; animation: m6Float 7s linear infinite both; }
+
+@keyframes m6Drop { from { opacity: 0; transform: translateY(-420px) rotate(-7deg); } to { opacity: 1; transform: none; } }
+@keyframes m6Float { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .7; } 100% { opacity: 0; transform: translateY(-75vh) rotate(25deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .m6-drop, .m6-hearts i { animation: none; }
+  .m6-hearts { display: none; }
+  .m6-line { transition: none; }
+}

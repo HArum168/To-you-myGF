@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { STORAGE_KEY } from '../config'
+import { MISSION_FOUR_KEY, MISSION_ONE_KEY, MISSION_THREE_KEY, STORAGE_KEY } from '../config'
 
 type Progress = { unlocked: number; completed: number[] }
 const initial: Progress = { unlocked: 0, completed: [] }
@@ -20,6 +20,13 @@ export function useGameProgress() {
       completed: current.completed.includes(id) ? current.completed : [...current.completed, id],
     }))
   }
-  function resetProgress() { setProgress(initial) }
+  function resetProgress() {
+    try {
+      localStorage.removeItem(MISSION_ONE_KEY)
+      localStorage.removeItem(MISSION_THREE_KEY)
+      localStorage.removeItem(MISSION_FOUR_KEY)
+    } catch { /* ignore storage restrictions */ }
+    setProgress(initial)
+  }
   return { progress, completeMission, resetProgress }
 }

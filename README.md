@@ -35,4 +35,15 @@ The current placeholder code is `OURSTORY`. Change `ACCESS_CODE` in `src/config.
 - Mission map with sequential unlocking and LocalStorage progress
 - Responsive layout for mobile and desktop
 
-Mission cards currently open a temporary mission overview. Actual interactive mission gameplay will be added one stage at a time.
+All six missions are playable:
+
+1. Lakeside exploration · 2. Rainy-day barefoot walk · 3. Photo jigsaw · 4. Escape room · 5. Choices (door code: `MISSION_FIVE_CODE` in `src/config.ts`) · 6. Anniversary letter
+
+To write the Mission 06 letter, edit `src/data/letter.ts`.
+
+
+## Title illustration and sound
+
+- `public/images/characters/couple-illustration.png` — hand-drawn couple illustration used on the title screen.
+- The character selection confirmation now opens a dark, single-card gacha-style reveal using the selected photo, with a rotating 3D card, glow, and sparkles.
+- UI sound effects are synthesized in the browser (click, whoosh, spin, and reveal chime), so no third-party sound files are needed. Use the speaker button in the top bar to toggle sound; the preference is saved locally.

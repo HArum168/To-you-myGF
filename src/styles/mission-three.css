@@ -1,0 +1,147 @@
+/* Mission 03 — จิ๊กซอว์ (ทุก class ขึ้นต้นด้วย m3- ไม่กระทบด่านอื่น) */
+
+.m3-bar {
+  width: 100%;
+  margin: 20px 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #85756a;
+  font-size: 14px;
+}
+
+.m3-bar span,
+.m3-bar button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.m3-bar button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #d5bfb3;
+  border-radius: 22px;
+  background: #fffdf8;
+  color: #6f5a50;
+  font: inherit;
+  cursor: pointer;
+}
+
+.m3-table {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #efe6d9;
+  border: 1px solid #e0d3c2;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px #59473712;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.m3-board {
+  fill: #fbf8f2;
+  stroke: #d8c8b6;
+  stroke-width: 3;
+}
+
+.m3-slot {
+  fill: transparent;
+  stroke: #b9a390;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  outline: none;
+}
+
+.m3-slot.is-open { cursor: pointer; }
+
+.m3-slot.is-open:hover,
+.m3-slot.is-open:focus-visible {
+  fill: #d9aaa566;
+  stroke: #a87770;
+}
+
+.m3-outline {
+  fill: none;
+  stroke: #fffaf2;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.m3-piece {
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+
+.m3-piece:focus-visible .m3-outline,
+.m3-piece.is-selected .m3-outline {
+  stroke: #a85f58;
+  stroke-width: 8;
+}
+
+.m3-dragging {
+  pointer-events: none;
+  filter: drop-shadow(0 7px 7px #59473766);
+}
+
+.m3-placed {
+  pointer-events: none;
+  animation: m3Snap .3s ease-out both;
+}
+
+.m3-placed .m3-outline {
+  stroke-width: 1.5;
+  opacity: .7;
+  transition: opacity .8s ease;
+}
+
+.m3-table.is-complete .m3-outline { opacity: .15; }
+
+.m3-done {
+  fill: #c58e91;
+  font-size: 130px;
+  animation: m3Snap .6s ease-out both;
+}
+
+.m3-note {
+  min-height: 27px;
+  margin: 17px 0;
+  color: #6f5a50;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.m3-polaroid {
+  width: min(330px, 82vw);
+  margin-bottom: 26px;
+  padding: 12px 12px 0;
+  background: #fffdf9;
+  box-shadow: 0 12px 30px #59473730;
+  rotate: -2.5deg;
+}
+
+.m3-polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.m3-polaroid span {
+  display: block;
+  padding: 11px;
+  color: #a0716a;
+  font: italic 21px 'Playfair Display', serif;
+}
+
+@keyframes m3Snap {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-placed, .m3-done { animation: none; }
+}

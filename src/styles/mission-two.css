@@ -1,0 +1,245 @@
+/* Mission 02 — วันฝนตกกับรองเท้าที่ถูกยืม (ทุก class ขึ้นต้นด้วย m2- ไม่กระทบด่านอื่น) */
+
+.m2-stage {
+  position: relative;
+  width: min(100%, 700px);
+  height: clamp(310px, 53vw, 410px);
+  margin-top: 22px;
+  overflow: hidden;
+  border: 7px solid #fbf8f2;
+  outline: 1px solid #e4d9ca;
+  background: #a9b6bb;
+  box-shadow: 0 12px 35px #59473712;
+  isolation: isolate;
+}
+
+.m2-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.m2-rain { animation: m2Rain .8s linear infinite; }
+.m2-lamp { animation: m2Glow 2.4s ease-in-out infinite alternate; }
+.m2-splash { animation: m2Glow .7s ease-in-out infinite alternate; }
+.m2-river { animation: m2River 4s ease-in-out infinite alternate; }
+.m2-talk { animation: m2Talk .45s ease-in-out infinite alternate; }
+
+/* บทสนทนา */
+.m2-dialogue {
+  width: min(100%, 700px);
+  min-height: 178px;
+  margin-top: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: center;
+  background: #fbf8f2;
+  border: 1px solid #e4d9ca;
+  border-radius: 14px;
+}
+
+.m2-speaker {
+  color: #a0716a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.m2-dialogue p {
+  margin: 7px 0 0;
+  color: #57483f;
+  font-size: 17px;
+  line-height: 1.7;
+  animation: fadeUp .3s ease both;
+}
+
+.m2-dialogue .primary-button {
+  font-size: 14px;
+  letter-spacing: .3px;
+}
+
+.m2-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.m2-choices button {
+  min-height: 44px;
+  padding: 9px 17px;
+  border: 1px solid #d5bfb3;
+  border-radius: 22px;
+  background: #fffdf8;
+  color: #6f5a50;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.m2-choices button.is-main {
+  background: #a87770;
+  border-color: #a87770;
+  color: #fff;
+}
+
+.m2-choices button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+/* เกมเดินข้ามสะพาน */
+.m2-meter {
+  width: min(100%, 700px);
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #85756a;
+  font-size: 13px;
+}
+
+.m2-meter div {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e7ded2;
+}
+
+.m2-meter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #bd8f89;
+}
+
+.m2-meter b { color: #a0716a; }
+
+.m2-run {
+  margin-top: 10px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.m2-run.is-running .m2-walkers { animation: m2Walk .22s ease-in-out infinite alternate; }
+
+.m2-toast {
+  position: absolute;
+  left: 25px;
+  top: 21%;
+  padding: 6px 13px;
+  border-radius: 16px;
+  background: #fff8edee;
+  color: #8f5f59;
+  font-size: 15px;
+  font-weight: 600;
+  pointer-events: none;
+  animation: m2Toast 1s ease-out forwards;
+}
+
+.m2-start {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  background: #4c454ba8;
+  color: #fffaf2;
+}
+
+.m2-start b { font-size: 23px; }
+.m2-start span { font-size: 14px; line-height: 1.6; }
+
+.m2-start em {
+  margin-top: 7px;
+  padding: 9px 20px;
+  border-radius: 20px;
+  background: #fff8ed;
+  color: #8f5f59;
+  font-size: 14px;
+  font-style: normal;
+}
+
+.m2-run-footer {
+  width: min(100%, 700px);
+  padding-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.m2-run-footer p {
+  margin: 0;
+  color: #6f5a50;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.m2-run-footer small {
+  display: block;
+  color: #85756a;
+  font-size: 12px;
+}
+
+.explore-action.m2-jump {
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 24px;
+  font-size: 14px;
+  touch-action: manipulation;
+}
+
+.m2-result {
+  display: flex;
+  gap: 34px;
+  margin-top: 10px;
+}
+
+.m2-result span {
+  display: flex;
+  flex-direction: column;
+  color: #85756a;
+  font-size: 13px;
+}
+
+.m2-result b {
+  color: #a0716a;
+  font: 30px 'Playfair Display', serif;
+}
+
+@keyframes m2Rain { to { transform: translate(-60px, 460px); } }
+@keyframes m2Glow { from { opacity: .55; } to { opacity: 1; } }
+@keyframes m2River { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+@keyframes m2Talk { from { transform: translateY(0); } to { transform: translateY(-16px); } }
+@keyframes m2Walk { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes m2Toast {
+  0% { opacity: 0; transform: translateY(10px) scale(.8); }
+  20%, 65% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+
+@media (max-width: 560px) {
+  .m2-stage { height: 330px; border-width: 5px; }
+  .m2-dialogue { padding: 17px 14px; min-height: 226px; }
+  .m2-dialogue p { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m2-rain, .m2-lamp, .m2-splash, .m2-river, .m2-talk,
+  .m2-run.is-running .m2-walkers { animation: none; }
+}

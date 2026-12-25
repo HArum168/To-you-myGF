@@ -24,8 +24,703 @@
 .reveal-a{transform:rotate(-9deg) translateX(9px)}
 .reveal-b{transform:rotate(8deg) translateX(-9px)}
 .reveal-hearts{margin:8px 18px 12px}
-.surprise-photo{width:min(100%,340px);height:190px;margin:8px 0 12px;border-style:solid;padding:5px}
+.surprise-photo{
+  width:min(100%,380px);
+  height:auto;
+  min-height:0;
+  margin:8px 0 12px;
+  border-style:solid;
+  padding:5px;
+}
 .surprise-photo .photo-empty{background:linear-gradient(145deg,#eee5d9,#e5d9d0)}
-.surprise-photo img{object-fit:cover}
+.surprise-photo img{
+  width:100%;
+  height:auto;
+  max-height:70vh;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  margin:0 auto;
+}
 button:focus-visible,input:focus-visible{outline:2px solid #b98f89;outline-offset:3px}
 @media(max-width:560px){.choice-photo{height:155px}.choice-grid{gap:10px}.choice-card{padding:8px 8px 13px}.choice-card b{font-size:11px}.choice-card .choice-role{font-size:8px}.reveal-pair{height:110px}.reveal-card{width:100px;height:100px}.reveal-question{line-height:1.7}}
+
+
+/* OUR LITTLE UNIVERSE — couple artwork, sound control and gacha reveal */
+.title-art.couple-title-art{width:min(390px,82vw);height:clamp(185px,28vw,245px);margin:8px 0 -2px;display:flex;align-items:center;justify-content:center;z-index:1}
+.couple-title-art img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px #6d51401c)}
+.couple-title-art .star-doodle{left:2%;top:3%;z-index:2}
+.couple-title-art .spark-a{right:2%;top:18%;z-index:2}
+.couple-title-art .spark-b{left:5%;bottom:8%;z-index:2}
+.sound-toggle{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:32px;height:32px;border:1px solid #e3d9cd;border-radius:50%;background:#fbf8f2;color:#9c8177;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.sound-toggle:hover{border-color:#b98f89;background:#fffaf5}
+.gacha-active{background:#080708;color:#fff}
+.gacha-active .paper-grain,.gacha-active .topbar,.gacha-active .site-footer{display:none}
+.gacha-screen{position:relative;z-index:2;min-height:100svh;width:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 20px;background:radial-gradient(ellipse at 50% 46%,#38252f 0%,#160f17 42%,#070708 78%);color:#fff4ed;animation:gachaFadeIn .65s ease both}
+.gacha-screen:before,.gacha-screen:after{content:"";position:absolute;width:min(85vw,650px);aspect-ratio:1;border:1px solid #d9a6a333;border-radius:50%;pointer-events:none;animation:orbitPulse 3s ease-in-out infinite}
+.gacha-screen:after{width:min(105vw,790px);border-style:dashed;opacity:.45;animation-direction:reverse}
+.gacha-kicker{font:10px 'DM Mono',monospace;letter-spacing:3px;color:#d8b4ad;margin:0 0 24px;animation:softGlow 2s ease-in-out infinite}
+.gacha-card-stage{width:220px;height:300px;position:relative;display:grid;place-items:center;perspective:1000px;margin:0 auto 24px}
+.gacha-aura{position:absolute;width:220px;height:220px;border-radius:50%;background:#e5a3ba55;filter:blur(42px);animation:auraBloom 2.3s ease-in-out infinite alternate}
+.gacha-card{position:relative;width:190px;height:260px;padding:8px;border-radius:15px;background:linear-gradient(145deg,#f8e6d5,#bd8d9b 48%,#f4d9bd);box-shadow:0 0 18px #e9b4ca88,0 0 55px #d98eaa66,inset 0 0 0 1px #fff8;transform-style:preserve-3d;animation:cardSummon 3.2s cubic-bezier(.2,.7,.2,1) both}
+.gacha-card:before{content:"";position:absolute;inset:-7px;border-radius:20px;border:1px solid #f3c6d4a8;box-shadow:0 0 24px #e7a8c688;pointer-events:none}
+.gacha-photo{width:100%;height:100%;border:2px solid #fff0e4;border-radius:9px;box-shadow:inset 0 0 0 1px #fff8;background:#35242c}
+.gacha-photo img{object-fit:cover}
+.gacha-photo .photo-empty{background:linear-gradient(145deg,#f1d9d2,#d9c4cf)}
+.gacha-card-shine{position:absolute;inset:0;border-radius:12px;background:linear-gradient(115deg,transparent 25%,#fff9 43%,#fff0 56%);transform:translateX(-130%);animation:cardShine 1.25s 1.1s ease-in-out both;pointer-events:none}
+.gacha-title{font:500 clamp(24px,5vw,34px)/1.1 'Playfair Display',serif;letter-spacing:1px;margin:2px 0 8px;color:#fff4ed;animation:fadeUp .7s 1.2s both}
+.gacha-title em{color:#e3a9b2}
+.gacha-caption{font:13px 'Playfair Display',serif;color:#cbb2ae;margin:0}
+.gacha-loading{width:100px;height:2px;background:#ffffff25;margin-top:25px;overflow:hidden}
+.gacha-loading span{display:block;width:35%;height:100%;background:#f0bdc5;box-shadow:0 0 10px #f0bdc5;animation:loadingSweep 1.1s ease-in-out infinite alternate}
+.gacha-stars{position:absolute;inset:0;pointer-events:none;color:#f4c9cb}
+.gacha-stars i{position:absolute;font-style:normal;animation:twinkle 1.7s ease-in-out infinite alternate}
+.gacha-stars i:nth-child(1){left:17%;top:22%;font-size:26px}
+.gacha-stars i:nth-child(2){right:19%;top:29%;font-size:32px;animation-delay:.4s}
+.gacha-stars i:nth-child(3){left:23%;bottom:25%;font-size:30px;animation-delay:.7s}
+.gacha-stars i:nth-child(4){right:16%;bottom:22%;font-size:24px;animation-delay:.2s}
+.gacha-stars i:nth-child(5){left:50%;top:12%;font-size:18px;animation-delay:.9s}
+@keyframes gachaFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes cardSummon{0%{opacity:0;transform:rotateY(0deg) rotateZ(-12deg) scale(.25) translateY(45px)}18%{opacity:1;transform:rotateY(360deg) rotateZ(7deg) scale(.85)}48%{transform:rotateY(720deg) rotateZ(-5deg) scale(1.05)}72%{transform:rotateY(1080deg) rotateZ(3deg) scale(1)}100%{opacity:1;transform:rotateY(1440deg) rotateZ(0) scale(1)}}
+@keyframes cardShine{0%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes auraBloom{from{opacity:.45;transform:scale(.78)}to{opacity:1;transform:scale(1.35)}}
+@keyframes orbitPulse{0%,100%{transform:scale(.94);opacity:.28}50%{transform:scale(1.04);opacity:.65}}
+@keyframes softGlow{0%,100%{text-shadow:0 0 4px #e7a5b255}50%{text-shadow:0 0 16px #e7a5b2}}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7) rotate(-15deg)}to{opacity:1;transform:scale(1.2) rotate(15deg)}}
+@keyframes loadingSweep{from{transform:translateX(-15%)}to{transform:translateX(200%)}}
+@media(max-width:560px){.title-art.couple-title-art{width:min(340px,88vw);height:190px;margin-top:0}.sound-toggle{right:12px;width:29px;height:29px}.gacha-card-stage{transform:scale(.9);margin-top:-8px;margin-bottom:12px}.gacha-screen{padding:28px 16px}}
+@media(prefers-reduced-motion:reduce){.gacha-card,.gacha-screen:before,.gacha-screen:after,.gacha-aura,.gacha-stars i,.gacha-loading span{animation:none!important}.gacha-card{transform:none;opacity:1}}
+
+
+
+/* Mission 01 — warm memory exploration */
+
+.mission-one-wrap {
+  width: min(100%, 850px);
+  margin: 0 auto;
+  padding: 34px 22px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeUp .45s ease both;
+}
+
+.mission-one-heading {
+  width: 100%;
+  text-align: center;
+  position: relative;
+  padding-top: 18px;
+}
+
+.mission-one-heading .back-button {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.mission-one-heading .mission-number {
+  margin: 14px 0 9px;
+}
+
+.mission-one-heading h2 {
+  font: 500 clamp(34px, 6vw, 48px)/1.1 'Playfair Display', serif;
+  color: #57483f;
+  margin: 0 0 10px;
+}
+
+.mission-one-heading h2 em {
+  color: #b88982;
+}
+
+.mission-one-status {
+  width: min(100%, 650px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 10px;
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  color: #9d8e80;
+}
+
+.mission-one-progress {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+}
+
+.mission-one-progress i {
+  height: 5px;
+  border-radius: 8px;
+  background: #e7ded2;
+  flex: 1;
+}
+
+.mission-one-progress i.found {
+  background: #bd8f89;
+  box-shadow: 0 0 8px #bd8f8944;
+}
+
+.mission-one-status b {
+  color: #a77e78;
+}
+
+.explore-world {
+  position: relative;
+  width: min(100%, 700px);
+  height: clamp(310px, 53vw, 410px);
+  overflow: hidden;
+  border: 7px solid #fbf8f2;
+  outline: 1px solid #e4d9ca;
+  background: linear-gradient(
+    #e8dcd0 0%,
+    #f0e5d6 48%,
+    #d8d9c6 48%,
+    #c6cfb8 100%
+  );
+  box-shadow: 0 12px 35px #59473712;
+  isolation: isolate;
+}
+
+.lakeside-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.world-caption {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  top: 10px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #fff8edc9;
+  color: #8d6e68;
+  font: 7px 'DM Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.world-clue {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: none;
+  color: #8d6e68;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 2px #59473722);
+  transition: transform .2s;
+}
+
+.world-clue-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff8ed;
+  border: 2px solid #c9a49a;
+  box-shadow: 0 0 0 5px #fff5e866;
+  animation: clueFloat 2s ease-in-out infinite;
+}
+
+.world-clue small {
+  font: 7px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  background: #fff8edc9;
+  padding: 3px 5px;
+  border-radius: 5px;
+}
+
+.world-clue.is-near .world-clue-icon {
+  background: #c18e88;
+  color: white;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 8px #d9aaa544, 0 0 22px #d9aaa5;
+}
+
+.world-clue.is-found {
+  opacity: .65;
+}
+
+.world-clue.is-found .world-clue-icon {
+  background: #aeb99e;
+  color: white;
+  border-color: #aeb99e;
+  animation: none;
+}
+
+
+
+
+.world-player {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 87px;
+  transition: left .12s linear, top .12s linear;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.world-player img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 3px 3px #5b4a3a33);
+  animation: coupleIdle .8s ease-in-out infinite alternate;
+}
+
+.world-player i {
+  width: 28px;
+  height: 7px;
+  border-radius: 50%;
+  background: #78655766;
+  margin-top: -1px;
+  animation: coupleShadow .8s ease-in-out infinite alternate;
+}
+
+@keyframes coupleIdle {
+  from {
+    transform: translateY(0) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+@keyframes coupleShadow {
+  from {
+    transform: scale(1);
+    opacity: .7;
+  }
+  to {
+    transform: scale(.8);
+    opacity: .35;
+  }
+}
+
+
+.explore-controls {
+  width: min(100%, 700px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 4px 0;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: 34px 34px 34px;
+  grid-template-rows: 30px 30px;
+  gap: 3px;
+}
+
+.dpad button {
+  border: 1px solid #e0d4c7;
+  background: #fbf8f2;
+  color: #92786f;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.dpad button svg {
+  width: 15px;
+}
+
+.dpad .up {
+  grid-column: 2;
+}
+
+.dpad .left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.dpad .down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.dpad .right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.explore-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  text-align: center;
+  color: #9d8d7e;
+  font-size: 11px;
+}
+
+.explore-hint b {
+  color: #806b62;
+  font: italic 14px 'Playfair Display', serif;
+}
+
+.explore-hint span {
+  font: 8px 'DM Mono', monospace;
+  letter-spacing: .4px;
+}
+
+.explore-action {
+  border: 1px solid #c9aaa1;
+  background: #b98f89;
+  color: white;
+  border-radius: 20px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.explore-action:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.memory-modal-backdrop {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  background: #30272188;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.memory-modal {
+  width: min(100%, 390px);
+  padding: 30px 26px;
+  background: #fbf8f2;
+  border: 1px solid #e5d8c9;
+  box-shadow: 0 20px 70px #241b1840;
+  text-align: center;
+  animation: fadeUp .25s ease both;
+}
+
+.memory-modal-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  background: #f1e3df;
+  color: #b88982;
+  display: grid;
+  place-items: center;
+}
+
+.mission-one-kicker {
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 1.5px;
+  color: #b18b80;
+}
+
+.memory-modal h3 {
+  font: 26px 'Playfair Display', serif;
+  color: #5b4a40;
+  margin: 8px 0 12px;
+}
+
+.memory-modal > p:not(.mission-one-kicker) {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #89796c;
+  margin: 0 0 22px;
+}
+
+.memory-modal .primary-button {
+  margin: auto;
+}
+
+.mission-one-finish {
+  margin-top: 18px;
+}
+
+.mission-one-end {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 500px;
+}
+
+.mission-one-end-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f2e3df;
+  color: #bd8f89;
+  margin-bottom: 18px;
+}
+
+.mission-one-end h2 {
+  font: 42px 'Playfair Display', serif;
+  color: #57483f;
+  margin: 5px;
+}
+
+.mission-one-end h2 em {
+  color: #b88982;
+}
+
+.mission-one-end > p:not(.mission-one-kicker) {
+  color: #89796c;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.mission-one-memory-note {
+  margin: 18px 0 25px;
+  color: #a27e76;
+  font: italic 14px 'Playfair Display', serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes clueFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 560px) {
+  .mission-one-wrap {
+    padding: 25px 14px 48px;
+  }
+
+  .mission-one-heading {
+    padding-top: 28px;
+  }
+
+  .explore-world {
+    height: 330px;
+    border-width: 5px;
+  }
+
+  .world-player,
+  .world-player img {
+    width: 66px;
+  }
+
+  .world-player img {
+    height: 66px;
+  }
+
+  .world-player {
+    height: 73px;
+  }
+
+  .world-clue-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .world-clue small {
+    font-size: 6px;
+  }
+
+  .explore-controls {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .dpad {
+    transform: scale(.92);
+    transform-origin: left center;
+  }
+
+  .explore-hint {
+    min-width: 120px;
+  }
+
+  .explore-action {
+    padding: 9px 11px;
+  }
+
+  .world-caption {
+    font-size: 6px;
+  }
+
+  .mission-one-end h2 {
+    font-size: 36px;
+  }
+}
+
+/* ===== Mission 01: Environment Animation ===== */
+
+/* เมฆลอยไปมา */
+.lake-cloud {
+  animation: cloudDrift 8s ease-in-out infinite alternate;
+}
+
+.lake-cloud-late {
+  animation-delay: -3s;
+}
+
+/* ดวงอาทิตย์เปล่งแสง */
+.lake-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunGlow 3s ease-in-out infinite alternate;
+}
+
+/* ดอกไม้และต้นไม้ไหวตามลม */
+.lake-flower {
+  animation: flowerSway 2.5s ease-in-out infinite alternate;
+}
+
+.lake-sway {
+  animation: treeSway 4s ease-in-out infinite alternate;
+}
+
+/* เรือและผิวน้ำ */
+.lake-boat {
+  animation: boatBob 3s ease-in-out infinite alternate;
+}
+
+.lake-ripple {
+  animation: rippleDrift 5s ease-in-out infinite alternate;
+}
+
+@keyframes treeSway {
+  from { rotate: -.8deg; }
+  to { rotate: .8deg; }
+}
+
+@keyframes boatBob {
+  from { translate: 0 0; }
+  to { translate: 6px 5px; }
+}
+
+@keyframes rippleDrift {
+  from { translate: -14px 0; opacity: .4; }
+  to { translate: 14px 0; opacity: .8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lakeside-scene * {
+    animation: none !important;
+  }
+}
+
+/* Animation */
+@keyframes cloudDrift {
+  from {
+    translate: -5px 0;
+  }
+  to {
+    translate: 12px 0;
+  }
+}
+
+@keyframes sunGlow {
+  from {
+    opacity: .75;
+    scale: .95;
+  }
+  to {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+
+@keyframes flowerSway {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 8deg;
+  }
+}
+/* Character Walking Animation */
+
+.world-player.is-moving img {
+  animation: characterWalk .16s ease-in-out infinite alternate;
+}
+
+@keyframes characterWalk {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(5deg);
+  }
+}
+
+.world-player.is-moving i {
+  animation: shadowWalk .16s ease-in-out infinite alternate;
+}
+
+@keyframes shadowWalk {
+  from {
+    transform: scale(1);
+    opacity: .7;
+  }
+  to {
+    transform: scale(.75);
+    opacity: .35;
+  }
+}
+
+/* Memory Collection Effect */
+
+.world-player .collect-heart {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  color: #d9899b;
+  font-size: 28px;
+  font-weight: bold;
+  pointer-events: none;
+  animation: heartFloat .9s ease-out forwards;
+  z-index: 10;
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(.5);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -45px) scale(.8);
+  }
+}
