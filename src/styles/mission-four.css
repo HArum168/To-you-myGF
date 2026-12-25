@@ -10,7 +10,7 @@
 .m4-code b {
   width: 58px; height: 68px; display: grid; place-items: center;
   border: 1px solid #d5bfb3; border-radius: 10px; background: #fffdf8;
-  color: #a0716a; font: 34px 'Khaimook Thai','Playfair Display', serif;
+  color: #a0716a; font: 34px 'Nura Thai','Playfair Display', serif;
 }
 .m4-code.is-small { gap: 7px; margin-top: 18px; }
 .m4-code.is-small b { width: 38px; height: 44px; font-size: 22px; }
@@ -22,7 +22,7 @@
 .m4-body q { color: #a0716a; }
 .m2-dialogue p.m4-message { margin: 0; color: #a14f48; font-size: 15px; }
 .m2-dialogue p.m4-hint { margin: 0; padding: 9px 15px; border-radius: 10px; background: #f3e8d8; font-size: 15px; }
-.m4-digit { color: #a0716a; font: 34px 'Khaimook Thai','Playfair Display', serif; vertical-align: -4px; }
+.m4-digit { color: #a0716a; font: 34px 'Nura Thai','Playfair Display', serif; vertical-align: -4px; }
 .m4-time { color: #57483f; font-size: 28px; font-variant-numeric: tabular-nums; }
 .m4-hint-button {
   min-height: 44px; padding: 0 14px; display: flex; align-items: center; gap: 6px;

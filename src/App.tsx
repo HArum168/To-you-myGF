@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, LockKeyhole, RotateCcw, Sparkles, Check, Volume2, VolumeX } from 'lucide-react'
-import { ACCESS_CODE } from './config'
+import { ACCESS_CODE, asset } from './config'
 import { missions } from './data/missions'
 import { useGameProgress } from './hooks/useGameProgress'
 import MissionOne from './components/MissionOne.tsx'
@@ -14,10 +14,10 @@ type Choice = 'A' | 'B'
 
 // Add your own photos to public/images/characters and update these paths when ready.
 const choicePhotos: Record<Choice, string> = {
-  A: '/images/characters/player-a.jpg',
-  B: '/images/characters/player-b.jpg',
+  A: asset('images/characters/player-a.jpg'),
+  B: asset('images/characters/player-b.jpg'),
 }
-const surprisePhoto = '/images/characters/surprise.jpg'
+const surprisePhoto = asset('images/characters/surprise.jpg')
 
 function PhotoFrame({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   const [failed, setFailed] = useState(false)
@@ -136,7 +136,7 @@ export default function App() {
           <div className="eyebrow"><span /> A LITTLE WORLD, JUST FOR US <span /></div>
           <div className="title-art couple-title-art" aria-label="A hand-drawn illustration of the two of you">
             <span className="star-doodle">✦</span>
-            <img src="/images/characters/couple-illustration.png" alt="Illustrated couple: a rose-haired girl and a dark-haired boy with glasses" />
+            <img src={asset('images/characters/couple-illustration.png')} alt="Illustrated couple: a rose-haired girl and a dark-haired boy with glasses" />
             <span className="spark spark-a">✧</span><span className="spark spark-b">·</span>
           </div>
           <h1>OUR LITTLE<br /><em>UNIVERSE</em></h1>

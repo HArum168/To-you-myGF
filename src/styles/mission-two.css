@@ -219,7 +219,7 @@
 
 .m2-result b {
   color: #a0716a;
-  font: 30px 'Khaimook Thai','Playfair Display', serif;
+  font: 30px 'Nura Thai','Playfair Display', serif;
 }
 
 @keyframes m2Rain { to { transform: translate(-60px, 460px); } }

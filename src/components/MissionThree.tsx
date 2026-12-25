@@ -1,13 +1,13 @@
 // Mission 03: จิ๊กซอว์จากรูปของเราสองคน (ลากวาง หรือแตะชิ้นแล้วแตะช่องก็ได้)
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Heart, Puzzle } from 'lucide-react'
-import { MISSION_THREE_KEY } from '../config'
+import { MISSION_THREE_KEY, asset } from '../config'
 import '../styles/mission-three.css'
 
 type Props = { onBack: () => void; onComplete: () => void; playClick: () => void }
 
 // ===== เปลี่ยนรูปหรือข้อความตรงนี้ได้เลย (รูปควรเป็นสัดส่วน 4:3) =====
-const PHOTO = '/images/puzzle/pieces-of-us.jpg'
+const PHOTO = asset('images/puzzle/pieces-of-us.jpg')
 const notes = [
   'ค่อย ๆ ต่อไปด้วยกันนะ ไม่ต้องรีบ',
   'เริ่มเห็นอะไรคุ้น ๆ แล้วใช่มั้ย?',

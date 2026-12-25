@@ -1,7 +1,8 @@
 // ภาพประกอบของ Mission 02: ตัวละครแยกคน ฝน งานเทศกาล และสะพาน
+import { asset } from '../config'
 import type { ReactNode } from 'react'
 
-const COUPLE = '/images/characters/couple-illustration.png'
+const COUPLE = asset('images/characters/couple-illustration.png')
 const INK = '#4a3530'
 const SKIN = '#fbd3b9'
 export const LINE = '#7b6a66'

@@ -12,7 +12,7 @@ import {
   Check,
 } from 'lucide-react'
 import LakesideScene from './LakesideScene'
-import { MISSION_ONE_KEY } from '../config'
+import { MISSION_ONE_KEY, asset } from '../config'
 
 type Props = {
   onBack: () => void
@@ -293,7 +293,7 @@ const move = useCallback((dx: number, dy: number) => {
           }}
           
         ><img
-    src="/images/characters/couple-illustration.png"
+    src={asset('images/characters/couple-illustration.png')}
     alt="ตัวละครของเราสองคน"
     draggable={false}
   />

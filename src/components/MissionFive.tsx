@@ -1,7 +1,7 @@
 // Mission 05: ใส่รหัสเปิดประตู แล้วเลือกว่าจะเดินเข้าหากันยังไงในวันที่ไม่เข้าใจกัน
 import { useState, type FormEvent } from 'react'
 import { ArrowLeft, Check, Heart, LockKeyhole } from 'lucide-react'
-import { MISSION_FIVE_CODE } from '../config'
+import { MISSION_FIVE_CODE, asset } from '../config'
 import '../styles/mission-two.css'
 import '../styles/mission-five.css'
 
@@ -47,7 +47,7 @@ const rounds: Round[] = [
   },
 ]
 
-const COUPLE = '/images/characters/couple-illustration.png'
+const COUPLE = asset('images/characters/couple-illustration.png')
 
 // step 0 = หันหลังให้กัน ... step 4 = ยืนข้างกัน
 function NightScene({ step }: { step: number }) {

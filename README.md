@@ -47,3 +47,7 @@ To write the Mission 06 letter, edit `src/data/letter.ts`.
 - `public/images/characters/couple-illustration.png` — hand-drawn couple illustration used on the title screen.
 - The character selection confirmation now opens a dark, single-card gacha-style reveal using the selected photo, with a rotating 3D card, glow, and sparkles.
 - UI sound effects are synthesized in the browser (click, whoosh, spin, and reveal chime), so no third-party sound files are needed. Use the speaker button in the top bar to toggle sound; the preference is saved locally.
+
+## Font
+
+Thai text uses nura-bingbing-thin (`src/assets/fonts/nura-bingbing-thin.ttf`). Its embedded metadata credits the BoonUni template by Sungsit Sawaiwan / F0nt.com community, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The project copy was modified: out-of-range character mappings (U+110002–U+11001F) were removed because browsers reject the original file. Keep using this copy.

@@ -1,4 +1,5 @@
 // Mission 06: จดหมายในซอง (ข้อความทั้งหมดอยู่ใน src/data/letter.ts)
+import { asset } from '../config'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react'
 import { letter } from '../data/letter'
@@ -41,7 +42,7 @@ export default function MissionSix({ onBack, onComplete, playClick }: Props) {
           ))}
         </div>
         <div className="mission-one-end">
-          <img className="m6-couple" src="/images/characters/couple-illustration.png" alt="ตัวละครของเราสองคน" />
+          <img className="m6-couple" src={asset('images/characters/couple-illustration.png')} alt="ตัวละครของเราสองคน" />
           <p className="mission-one-kicker">THE BEST PART OF MY WORLD</p>
           <h2><em>{letter.endingTitle}</em></h2>
           <p>{letter.endingText}</p>
