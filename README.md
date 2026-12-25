@@ -23,7 +23,7 @@ If a file is not present, the game displays a friendly placeholder. To use a dif
 
 ## Temporary access code
 
-The current placeholder code is `OURSTORY`. Change `ACCESS_CODE` in `src/config.ts` before sharing the game. This is a playful gate, not real authentication.
+The current placeholder code is `2512`. Change `ACCESS_CODE` in `src/config.ts` before sharing the game. This is a playful gate, not real authentication.
 
 ## Current features
 

@@ -1,5 +1,5 @@
 // Change this temporary code before sharing the game.
-export const ACCESS_CODE = 'OURSTORY'
+export const ACCESS_CODE = '2512'
 export const STORAGE_KEY = 'our-little-universe-progress-v1'
 export const MISSION_ONE_KEY = 'our-little-universe-mission-one-v1'
 export const MISSION_THREE_KEY = 'our-little-universe-mission-three-v1'

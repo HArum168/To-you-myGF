@@ -210,7 +210,7 @@ export default function App() {
           <p className="eyebrow centered">PAGE 01 · THE SECRET GATE</p><h2>A LITTLE<br /><em>SECRET...</em></h2>
           <p className="body-copy">Some doors only open with a secret<br />that belongs to the two of us.</p>
           <label className="input-label" htmlFor="secret-code">ENTER THE SECRET CODE</label>
-          <input id="secret-code" className="code-input" value={code} onChange={e => { setCode(e.target.value); setError('') }} onKeyDown={e => e.key === 'Enter' && enterCode()} placeholder="type your secret here..." />
+          <input id="secret-code" className="code-input" inputMode="numeric" autoComplete="off" value={code} onChange={e => { setCode(e.target.value); setError('') }} onKeyDown={e => e.key === 'Enter' && enterCode()} placeholder="type your secret here..." />
           <p className="hint">HINT: Something only we know ♡</p>{error && <p className="error-text" role="alert">{error}</p>}
           <button className="primary-button" onClick={enterCode}>UNLOCK THE DOOR <LockKeyhole size={15} /></button>
         </section>
